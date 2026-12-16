@@ -4,8 +4,13 @@ import streamlit as st
 import calculations as calc
 import parameters as par
 
+# Caption at the bottom explainin where the calculations are from etc.
+
+st.caption("All calculations were perfomed based on the formulas from week 5's 'SSA4 - Reverse Calculations'." \
+            "It is assumed only one M20 nut is used during the launch.")
+
 # Initial page configuration
-st.set_page_config(page_title = '4CBL10 Group 34 Calculator', layout = 'wide', initial_sidebar_state = 'expanded')
+st.set_page_config(page_title = '4CBLA10 Group 34 Calculator', layout = 'wide', initial_sidebar_state = 'expanded')
 
 st.title("Group 34 - Launching Mechanism Calculator")
 st.header("Stopping Distance Calculator")
@@ -81,8 +86,3 @@ elif configuration == "rear":
     st.info("Apply this adjustment to the rear axle.")
 else:
     st.info("Apply the same adjustment to both axles.")
-
-# Caption at the bottom explainin where the calculations are from etc.
-st.divider()
-st.caption("All calculations were perfomed based on the formulas from week 5's 'SSA4 - Reverse Calculations'." \
-            "It is assumed only one M20 nut is used during the launch.")
