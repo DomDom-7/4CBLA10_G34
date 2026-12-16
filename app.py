@@ -61,7 +61,9 @@ else:
     st.warning(results["message"])
     st.stop()
 
+# Making columns for displaying values
 col1, col2, col3 = st.columns(3)
-col1.write("First column")
-col2.write("Second column")
-col3.write("Third column")
+
+col1.metric(label = "Wing nut gap", value = f"{results["wing_nut_gap"] * 1000:.2f} mm", border = True)
+col2.metric(label = "Required rotations", value = f"{results["rotations"]:.3f} turns", border = True)
+col3.metric(label = "Braking position", value = f"{results["braking_position"]:.3f} m", border = True)
