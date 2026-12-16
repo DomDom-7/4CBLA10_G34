@@ -82,3 +82,7 @@ elif configuration == "rear":
 else:
     st.info("Apply the same adjustment to both axles.")
 
+# Caption at the bottom explainin where the calculations are from etc.
+st.divider()
+st.caption("All calculations were perfomed based on the formulas from week 5's 'SSA4 - Reverse Calculations'." \
+            "It is assumed only one M20 nut is used during the launch.")
