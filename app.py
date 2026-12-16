@@ -7,7 +7,6 @@ import parameters as par
 # Caption at the top explainin where the calculations are from etc.
 st.caption("All calculations were perfomed based on the formulas from week 5's 'SSA4 - Reverse Calculations'. " \
             "It is assumed only one M20 nut is used during the launch.")
-st.divider()
 
 # Initial page configuration
 st.set_page_config(page_title = '4CBLA10 Group 34 Calculator', layout = 'wide', initial_sidebar_state = 'expanded')
