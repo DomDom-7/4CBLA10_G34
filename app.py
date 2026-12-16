@@ -49,4 +49,3 @@ kinetic_friction = st.sidebar.number_input("Kinetic friction",
                         format = "%.2f")
 
 results = calc.calculate_results(target_distance, angle_deg, configuration, rolling_resistance, kinetic_friction)
-st.write(results)
