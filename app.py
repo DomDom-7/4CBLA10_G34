@@ -69,10 +69,10 @@ col2.metric(label = "Required rotations", value = f"{results['rotations']:.3f} t
 col3.metric(label = "Braking position", value = f"{results['braking_position']:.3f} m", border = True)
 
 st.divider()
-st.markdown(f"Wing nut has made **{results['full_rotations']:.0f}** complete rotations, ... "
-           " and still has **{results['remaining_angle']:0.1f}** additional rotations remaining.")
-st.markdown(f"Wing nut gap is **{results['wing_nut_gap'] * 1000:0.2f}** m.")
-st.markdown(f"Remaining wing nut travel is **{results['remaining_travel'] * 1000:0.2f}** m.")
+st.markdown(f"Wing nut has made **{results['full_rotations']:.0f}** complete rotations,"
+           f" and still has **{results['remaining_angle']:0.1f}** additional rotations remaining.")
+st.markdown(f"Wing nut gap is **{results['wing_nut_gap'] * 1000:0.2f}** mm.")
+st.markdown(f"Remaining wing nut travel is **{results['remaining_travel'] * 1000:0.2f}** mm.")
 
 if configuration == "front":
     st.info("Apply this adjustment to the front axle.")
