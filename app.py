@@ -48,4 +48,20 @@ kinetic_friction = st.sidebar.number_input("Kinetic friction",
                         step = 0.01,
                         format = "%.2f")
 
-results = calc.calculate_results(target_distance, angle_deg, configuration, rolling_resistance, kinetic_friction)
+# Handling successfull and error input
+try:
+    results = calc.calculate_results(target_distance, angle_deg, configuration, rolling_resistance, kinetic_friction)
+except ValueError as error:
+    st.error(str(error))
+    st.stop()
+
+if results["feasible"]:
+    st.success(results["message"])
+else:
+    st.warning(results["message"])
+    st.stop()
+
+col1, col2, col3 = st.columns(3)
+col1.write("First column")
+col2.write("Second column")
+col3.write("Third column")
