@@ -2,14 +2,16 @@
 
 import streamlit as st
 import calculations as calc
-import experimental_data as exp
 import parameters as par
 
+# Initial page configuration
 st.set_page_config(page_title = '4CBL10 Group 34 Calculator', layout = 'wide', initial_sidebar_state = 'expanded')
 
 st.title("Group 34 - Launching Mechanism Calculator")
 st.header("Stopping Distance Calculator")
+st.sidebar.header("Input parameters")
 
+# Target distance slider
 target_distance = st.sidebar.number_input("Target distance (m)", 
                            min_value = 1.0,
                            max_value = 2.0,
@@ -17,4 +19,34 @@ target_distance = st.sidebar.number_input("Target distance (m)",
                            step = 0.01,
                            format = "%.2f")
 
-st.write("Your target distance is:", distance, "m")
+# Release angle dropdown
+angle_deg = st.sidebar.selectbox("Release angle (°)",
+                                 options = par.AVAILABLE_ANGLES_DEG,
+                                 index = 3)
+
+# Braking configuration dropdown
+configuration = st.sidebar.selectbox("Braking configuration",
+                                options = ["front", "rear", "both"],
+                                index = 2)
+
+# Physical parameters - rolling resistance and kinetic friction
+st.sidebar.header("Physical parameters")
+
+# Rolling resistance
+rolling_resistance = st.sidebar.number_input("Rolling resistance",
+                        min_value = 0.001,
+                        #max_value = xxx,
+                        value = par.DEFAULT_CRR,
+                        step = 0.001,
+                        format = "%.3f")
+
+# Kinetic friction
+kinetic_friction = st.sidebar.number_input("Kinetic friction",
+                        min_value = 0.01,
+                        #max_value = xxx,
+                        value = par.DEFAULT_MU_K,
+                        step = 0.01,
+                        format = "%.2f")
+
+results = calc.calculate_results(target_distance, angle_deg, configuration, rolling_resistance, kinetic_friction)
+st.write(results)
