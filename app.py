@@ -61,9 +61,21 @@ else:
     st.warning(results["message"])
     st.stop()
 
-# Making columns for displaying values
+# Columns for displaying values
 col1, col2, col3 = st.columns(3)
 
-col1.metric(label = "Wing nut gap", value = f"{results["wing_nut_gap"] * 1000:.2f} mm", border = True)
-col2.metric(label = "Required rotations", value = f"{results["rotations"]:.3f} turns", border = True)
-col3.metric(label = "Braking position", value = f"{results["braking_position"]:.3f} m", border = True)
+col1.metric(label = "Wing nut gap", value = f"{results['wing_nut_gap'] * 1000:.2f} mm", border = True)
+col2.metric(label = "Required rotations", value = f"{results['rotations']:.3f} turns", border = True)
+col3.metric(label = "Braking position", value = f"{results['braking_position']:.3f} m", border = True)
+
+st.divider()
+st.markdown(f"Wing nut has made **{results['full_rotations']:.0f}** complete rotations, ... "
+           " and still has **{results['remaining_angle']:0.1f}** additional rotations remaining.")
+st.markdown(f"Wing nut gap is **{results['wing_nut_gap'] * 1000:0.2f}** m.")
+st.markdown(f"Remaining wing nut travel is **{results['remaining_travel'] * 1000:0.2f}** m.")
+
+if configuration == "front":
+    st.info("Apply this adjustment to the front axle.")
+    st.info("Apply this adjustment to the rear axle.")
+    st.info("Apply the same adjustment to both axles.")
+
